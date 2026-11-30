@@ -1,0 +1,17 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/",
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "advanced-custom-fields" },
+      "options": { "activate": true },
+      "ifAlreadyInstalled": "skip"
+    },
+    { "step": "activatePlugin", "pluginPath": "peacetree-headless/peacetree-headless.php" },
+    {
+      "step": "runPHP",
+      "code": "<?php define('PEACETREE_SEED_DIR', '/seed'); require '/wordpress/wp-load.php'; require '/seed/seed.php';"
+    }
+  ]
+}
