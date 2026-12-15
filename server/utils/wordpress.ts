@@ -23,15 +23,19 @@ export async function wpFetch<T>(path: string): Promise<T> {
 }
 
 /**
- * Cached API handler. Responses are cached for `cacheMaxAge` seconds and then
- * served stale while refreshing in the background, so WordPress edits appear
- * within about a minute without slowing visitors down. Bypassed in dev.
+ * Cached API handler. Responses are cached for `NUXT_CACHE_MAX_AGE` seconds;
+ * the first request after that refetches from WordPress, so edits appear
+ * within about a minute. Bypassed in dev.
+ *
+ * swr (serve stale, refresh in the background) is off on purpose: serverless
+ * hosts like Vercel freeze the function once the response is sent, so the
+ * background refresh never finishes and the stale copy is served forever.
  */
 export function defineWpHandler<T>(fetcher: (event: H3Event) => Promise<T>, name: string) {
   return defineCachedEventHandler(fetcher, {
     name,
     maxAge: Number(process.env.NUXT_CACHE_MAX_AGE ?? 60),
-    swr: true,
+    swr: false,
     getKey: (event) => event.path,
     shouldBypassCache: () => import.meta.dev,
   })

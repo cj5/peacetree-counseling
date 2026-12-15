@@ -8,7 +8,7 @@ Browser ──► Nuxt (server-rendered, this repo) ──► /api/* (cached 60s
 ```
 
 - **WordPress** holds all content: pages, team members, images and contact details. Staff edit in wp-admin. WordPress's own front end redirects to the Nuxt site.
-- **Nuxt** owns the design and layout, and fetches content server-side through its own `/api` routes. Responses are cached for 60 seconds and refreshed in the background, so edits go live within about a minute without a rebuild.
+- **Nuxt** owns the design and layout, and fetches content server-side through its own `/api` routes. Responses are cached for 60 seconds; the first request after that refetches from WordPress, so edits go live within about a minute without a rebuild.
 
 ## Local development
 
