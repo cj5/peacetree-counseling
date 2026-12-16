@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
 
       <NuxtLink to="/" class="title">{{ siteName }}</NuxtLink>
 
-      <a :href="portalUrl" class="portal">Client Portal</a>
+      <a :href="portalUrl" class="portal" target="_blank">Client Portal</a>
 
       <button
         class="menu-toggle"
@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
 
       <nav id="site-nav" class="nav" :class="{ open }" aria-label="Main">
         <NuxtLink v-for="l in links" :key="l.to" :to="l.to">{{ l.label }}</NuxtLink>
-        <a :href="portalUrl" class="portal-mobile">Client Portal</a>
+        <a :href="portalUrl" class="portal-mobile" target="_blank">Client Portal</a>
       </nav>
     </div>
   </header>
